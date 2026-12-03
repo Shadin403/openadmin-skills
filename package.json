@@ -1,0 +1,24 @@
+{
+  "name": "openadmin-skills",
+  "version": "1.0.0",
+  "description": "AI agent skills for converting multi-page HTML templates into React & Vue 3 SPAs",
+  "bin": {
+    "openadmin-skills": "./bin/install.js"
+  },
+  "keywords": [
+    "ai-skills",
+    "antigravity",
+    "claude-code",
+    "html-to-react",
+    "html-to-vue",
+    "openadmin"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shadin403/openadmin-skills.git"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

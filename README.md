@@ -45,7 +45,28 @@ Instead of naive copy-pasting that leaves broken relative asset paths, `<script>
 
 ## Installation
 
-### Option 1: Global Install (Antigravity / Gemini)
+### Quick Install via `npx` (Recommended)
+
+Install globally into your Antigravity / Gemini skills directory with a single command:
+
+```bash
+npx github:Shadin403/openadmin-skills
+```
+
+Or choose a specific target:
+
+```bash
+# Install into current project (.agent/skills/)
+npx github:Shadin403/openadmin-skills --local
+
+# Install for Claude Code (~/.claude/skills/)
+npx github:Shadin403/openadmin-skills --claude
+
+# Install using the standard skills CLI
+npx skills add Shadin403/openadmin-skills
+```
+
+### Manual Install
 
 **Windows (PowerShell):**
 ```powershell
