@@ -4,6 +4,7 @@
 
 **AI Agent Skills for Converting Multi-Page HTML Templates into React & Vue 3 SPAs**
 
+[![Live Demo](https://img.shields.io/badge/Live_Preview-OpenAdmin-0AB39C?style=for-the-badge&logo=githubpages&logoColor=white)](https://shadin403.github.io/openadmin/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Shadin403%2Fopenadmin--skills-181717?style=for-the-badge&logo=github)](https://github.com/Shadin403/openadmin-skills)
 [![React](https://img.shields.io/badge/React_18%2B-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vue 3](https://img.shields.io/badge/Vue_3-35495E?style=for-the-badge&logo=vue.js&logoColor=4FC08D)](https://vuejs.org/)
@@ -126,4 +127,4 @@ Once installed, open your HTML template project (for example, [OpenAdmin](https:
 
 ## Related Repository
 
-- **[Shadin403/openadmin](https://github.com/Shadin403/openadmin)** — Responsive multi-page HTML admin & dashboard template.
+- **[Shadin403/openadmin](https://github.com/Shadin403/openadmin)** — Responsive multi-page HTML admin & dashboard template ([Live Preview](https://shadin403.github.io/openadmin/)).

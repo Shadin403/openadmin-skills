@@ -14,7 +14,7 @@ Systematic workflow for converting any static multi-page HTML/CSS/JS website or 
 
 ## When to Use
 
-- Converting a multi-page HTML template (dashboards, landing pages, portfolios) into React or Vue
+- Converting a multi-page HTML template (such as [OpenAdmin](https://github.com/Shadin403/openadmin) — [Live Preview](https://shadin403.github.io/openadmin/)) into React or Vue
 - Migrating legacy static HTML + jQuery/vanilla JS pages to a component-based SPA
 - Rebuilding an existing HTML site while preserving its exact layout, styling, and interactive plugins
 
