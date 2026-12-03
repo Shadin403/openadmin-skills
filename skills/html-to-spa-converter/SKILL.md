@@ -58,10 +58,11 @@ Before writing any code, **always ask the user** to confirm:
 ### Phase 3: Layout & Navigation Extraction
 
 1. Build reusable layout wrappers (`MainLayout`, `AuthLayout`, `LandingLayout`) with a router outlet (`<Outlet />` in React, `<RouterView />` in Vue).
-2. Extract `Sidebar`, `Topbar`, and `Footer` into standalone components.
-3. Replace all `<a href="some-page.html">` links with `<Link to="/some-page">` (React) or `<RouterLink to="/some-page">` (Vue).
-4. Replace DOM-based active link highlighting and sidebar collapse scripts with reactive router state (`useLocation()` in React, `useRoute()` in Vue).
-5. Convert theme/dark-mode/RTL toggles (`data-bs-theme`, `data-layout`, etc.) into a reactive store or context that syncs `document.documentElement` attributes.
+2. Extract `Sidebar`, `Topbar`, `Footer`, and **`ThemeCustomizer` (the floating Settings Gear `.customizer-setting` + `#theme-settings-offcanvas` drawer)** into standalone components inside `MainLayout`.
+3. **Do not omit or simplify the Settings Gear / Theme Customizer** — preserve 100% of its inner preview cards, radio options, sidebar images, and Reset button, wired to reactive state (`document.documentElement.setAttribute(...)`). See [references/theme-customizer-guide.md](references/theme-customizer-guide.md).
+4. Replace all `<a href="some-page.html">` links with `<Link to="/some-page">` (React) or `<RouterLink to="/some-page">` (Vue).
+5. Replace DOM-based active link highlighting and sidebar collapse scripts with reactive router state (`useLocation()` in React, `useRoute()` in Vue).
+6. Convert theme/dark-mode/RTL toggles (`data-bs-theme`, `data-layout`, etc.) into a reactive store or context that syncs `document.documentElement` attributes.
 
 ### Phase 4: Page & Script Conversion
 
@@ -93,3 +94,4 @@ Core rules for both frameworks:
 | Copy-pasting entire 3,000-line HTML files | Extract `Sidebar`, `Topbar`, `Footer`, and `src/data/` first |
 | Leaving `<a href="*.html">` links | Convert all internal links to `<Link>` / `<RouterLink>` |
 | Forgetting to destroy chart/slider instances | Call `.destroy()` on unmount to prevent duplicate renders |
+| Missing or broken Settings Gear / Theme Customizer | Extract `.customizer-setting` + `#theme-settings-offcanvas` into `ThemeCustomizer` with reactive `data-*` state (see `references/theme-customizer-guide.md`) |
