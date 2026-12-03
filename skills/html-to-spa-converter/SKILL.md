@@ -18,12 +18,20 @@ Systematic workflow for converting any static multi-page HTML/CSS/JS website or 
 - Migrating legacy static HTML + jQuery/vanilla JS pages to a component-based SPA
 - Rebuilding an existing HTML site while preserving its exact layout, styling, and interactive plugins
 
-## Pre-Flight: Ask or Confirm Target Stack
+## Pre-Flight: Ask Target Stack & Conversion Mode
 
-Before writing code, confirm:
+Before writing any code, **always ask the user** to confirm:
 1. **Framework**: React (Vite + React Router) or Vue 3 (Vite + Vue Router)
 2. **Language**: TypeScript or JavaScript
-3. **Scope**: Full site conversion or specific pages/layouts first
+3. **Conversion Mode**:
+   - **Mode A — Full Copy-to-Copy (All Pages)**: Convert **every single `.html` page** in the source template 1:1 with exact layout, UI blocks, and styling.
+   - **Mode B — Project-Logic Tailored**: Ask the user about their **project domain and business logic** (e.g., E-Commerce, CRM, Inventory, SaaS, School/Hospital), inspect the HTML template, and **only convert the pages and components needed for that project**—skipping unrelated demo pages while adapting sidebar menus and routes to fit their app.
+
+## Completeness & Asset Fidelity Rules
+
+- **No Partial or Stub Pages**: Every page in the chosen scope (all pages in Mode A, or all selected pages in Mode B) must be converted completely—never leave `TODO` placeholders or empty screens.
+- **Every Image, Icon, Font & Media Asset**: Copy all `assets/images/**`, `assets/fonts/**`, SVGs, favicons, JSON files, and CSS `url(...)` resources into `public/assets/` (or `src/assets/`). Normalize all relative paths (`assets/...`, `./assets/...`, `../assets/...`) to `/assets/...`.
+- **Resolve Missing or External Images**: If any `<img>` points to a missing local file or broken external URL, resolve/download it locally or create a clean local SVG/image asset so every image renders with zero 404s.
 
 ## 5-Phase Conversion Workflow
 
