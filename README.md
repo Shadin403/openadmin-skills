@@ -47,47 +47,66 @@ Instead of naive copy-pasting that leaves broken relative asset paths, `<script>
 
 ### Quick Install via `npx` (Recommended)
 
-Install globally into your Antigravity / Gemini skills directory with a single command:
+Install for **all supported AI agents** at once, or pick your specific agent:
 
 ```bash
+# Default (Antigravity: ~/.gemini/config/skills)
 npx github:Shadin403/openadmin-skills
-```
 
-Or choose a specific target:
+# Install for ALL supported global agents at once
+npx github:Shadin403/openadmin-skills --all
 
-```bash
-# Install into current project (.agent/skills/)
-npx github:Shadin403/openadmin-skills --local
-
-# Install for Claude Code (~/.claude/skills/)
-npx github:Shadin403/openadmin-skills --claude
-
-# Install using the standard skills CLI
+# Or install using the universal Vercel skills CLI
 npx skills add Shadin403/openadmin-skills
 ```
 
-### Manual Install
+### Supported AI Coding Agents & Paths
 
-**Windows (PowerShell):**
-```powershell
-git clone https://github.com/Shadin403/openadmin-skills.git
-Copy-Item -Recurse -Force ".\openadmin-skills\skills\html-to-spa-converter" "$env:USERPROFILE\.gemini\config\skills\html-to-spa-converter"
-```
+| AI Agent | `npx` Flag | Global Path | Project-Local Path |
+|---|---|---|---|
+| **Antigravity** | `--antigravity` *(default)* | `~/.gemini/config/skills/` | `.agent/skills/` (`--local-agent`) |
+| **Gemini CLI** | `--gemini` | `~/.gemini/skills/` | `.agents/skills/` (`--local`) |
+| **Claude Code** | `--claude` | `~/.claude/skills/` | `.claude/skills/` (`--local-claude`) |
+| **Cursor** | `--cursor` | `~/.cursor/skills/` | `.cursor/skills/` (`--local-cursor`) or `.agents/skills/` |
+| **OpenAI Codex** | `--codex` | `~/.agents/skills/` | `.agents/skills/` (`--local`) |
+| **OpenCode** | `--opencode` | `~/.config/opencode/skills/` | `.agents/skills/` (`--local`) |
+| **Windsurf** | `--windsurf` | `~/.config/agents/skills/` | `.agents/skills/` (`--local`) |
+| **Cline** | `--cline` | `~/.agents/skills/` | `.agents/skills/` (`--local`) |
 
-**macOS / Linux:**
-```bash
-git clone https://github.com/Shadin403/openadmin-skills.git
-mkdir -p ~/.gemini/config/skills
-cp -r openadmin-skills/skills/html-to-spa-converter ~/.gemini/config/skills/
-```
-
-### Option 2: Project-Local Install
-
-Place the skill inside any project's `.agent/skills/` directory so teammates and agents pick it up automatically:
+#### Examples for Specific Agents
 
 ```bash
-mkdir -p .agent/skills
-cp -r openadmin-skills/skills/html-to-spa-converter .agent/skills/
+# Gemini CLI
+npx github:Shadin403/openadmin-skills --gemini
+
+# Claude Code
+npx github:Shadin403/openadmin-skills --claude
+
+# Cursor
+npx github:Shadin403/openadmin-skills --cursor
+
+# OpenAI Codex / Cline (Universal .agents/skills)
+npx github:Shadin403/openadmin-skills --codex
+
+# OpenCode / Windsurf
+npx github:Shadin403/openadmin-skills --opencode
+npx github:Shadin403/openadmin-skills --windsurf
+
+# Project-local universal install (.agents/skills/)
+npx github:Shadin403/openadmin-skills --local
+
+# Custom directory
+npx github:Shadin403/openadmin-skills --target ./my-skills-dir
+```
+
+#### Using `npx skills` (Vercel Agent Skills CLI)
+
+```bash
+# Install and select agents interactively
+npx skills add Shadin403/openadmin-skills
+
+# Or target specific agents directly
+npx skills add Shadin403/openadmin-skills -a claude-code -a cursor -a gemini-cli -a codex -a opencode -a cline
 ```
 
 ---
